@@ -11,7 +11,7 @@ const Locale = (() => {
     'Coding & Dev':'编程与开发','Models & APIs':'模型与 API','Video & Cinema':'视频与影视','Image & Design':'图像与设计','Audio & Voice':'音频与语音',
     'Agents & Automation':'智能体与自动化','Infra & GPUs':'基础设施与 GPU','Local & Open':'本地与开源','Growth & Content':'增长与内容',
     Coding:'编程',Models:'模型',Image:'图像',Audio:'音频',Agents:'智能体',Infra:'算力',Local:'本地',Growth:'增长',
-    Sponsor:'赞助','Sponsor Slot':'赞助位',Featured:'推荐','Click to book slot':'查看赞助位','Click to open':'点击打开','Free Material':'免费资源',
+    Sponsor:'赞助','Sponsor Slot':'赞助位',Featured:'推荐','Free placement':'免费展示','Click to open':'点击打开','Free Material':'免费资源',
     'In Stack':'已收藏','+ Stack':'+ 收藏',Open:'打开','Mark as learned':'标记为已学','Learned (click to undo)':'已学会（点击撤销）',
     'Mark as unread':'标记为未读','Mark material as learned':'标记资源为已学','Mark whole skill as learned':'标记整项技能为已学',
     'Loading…':'加载中…','Loading materials…':'正在加载资源…','Searching materials…':'正在搜索资源…',
@@ -41,7 +41,7 @@ const Locale = (() => {
       }
     }
     for(const tool of catalog.orbitalTools){
-      const [cat,desc]=zhCatalog[tool.id]||['可预订','查看环形展示和推荐位。'];
+      const [cat,desc]=zhCatalog[tool.id]||['免费展示','请发邮件申请添加赞助位。'];
       const name=originals.get(tool)?.[0]??tool.name;
       display(tool,['name','cat','desc'],[tool.sponsor?'赞助位':name,cat,desc],
         [tool.category,words[tool.category],tool.domain,tool.badge,words[tool.badge]].join(' '));
@@ -52,6 +52,9 @@ const Locale = (() => {
     button.title=zh?'Switch to English':'切换到简体中文';
     button.lang=zh?'en':'zh-CN';
     document.querySelectorAll('.tab').forEach((b,i)=>b.textContent=t(['Skills','Tools'][i]));
+    el('sponsorTitle').textContent=zh?'添加赞助位':'Add a sponsor slot';
+    el('sponsorMessage').textContent=zh?'赞助位免费。如需添加，请发邮件至':'Sponsor slots are free. To request one, email';
+    el('sponsorClose').textContent=zh?'关闭':'Close';
     el('btnBack').firstChild.nodeValue=t('Back')+' ';
     el('btnFind').firstChild.nodeValue=t('Find')+' ';
     document.querySelectorAll('.stat-l').forEach((e,i)=>e.textContent=(zh?

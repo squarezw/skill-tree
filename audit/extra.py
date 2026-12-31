@@ -27,13 +27,42 @@ for cat in p.locator('[data-tool-cat]').all_text_contents()[1:]:
  p.locator('#toolsCatBar').get_by_text(cat,exact=True).click()
  assert p.locator('[data-save-tool]').count()>0,cat
  print(cat,p.locator('[data-save-tool]').count())
+def check_sponsor(close):
+ modal=p.locator('#modalSponsor')
+ assert modal.is_visible()
+ assert modal.locator('a').count()==1
+ email=modal.locator('a')
+ assert email.inner_text()=='support@navie.net'
+ assert email.get_attribute('href')=='mailto:support@navie.net'
+ assert modal.locator('button').count()==1
+ zh=ev('document.documentElement.lang')=='zh-CN'
+ assert ('赞助位免费' if zh else 'Sponsor slots are free') in modal.inner_text()
+ assert not modal.locator('img,form,.price-grid,[data-sponsor-plan]').count()
+ assert modal.locator('[role=dialog]').evaluate("""el=>{
+ const r=el.getBoundingClientRect()
+ return r.left>=0 && r.top>=0 && r.right<=innerWidth && r.bottom<=innerHeight
+   && [...el.querySelectorAll('p,a,h2,button')].every(n=>n.scrollWidth<=n.clientWidth+1)
+ }""")
+ close()
+ assert not modal.is_visible()
+
+p.click('#sbFooter [data-open-sponsor]')
+check_sponsor(lambda:p.keyboard.press('Escape'))
+p.click('.tool-card[data-open-sponsor]')
+check_sponsor(lambda:p.mouse.click(4,4))
 p.click('[data-tool-cat=All]')
-p.locator('#toolsCatBar [data-open-sponsor]').click()
-wait(350)
-assert p.locator('#modalSponsor').is_visible()
-assert ev("""async()=>{for(const name of ['tools-cat','tools','orbit','sidebar']){
-const i=new Image();i.src='assets/previews/'+name+'.png';await i.decode()}return true}""")
+for width,height in [(1440,900),(390,844),(320,568)]:
+ p.set_viewport_size(dict(width=width,height=height))
+ for _ in range(2):
+  p.locator('#toolsCatBar [data-open-sponsor]').click()
+  check_sponsor(lambda:p.click('#sponsorClose'))
+  p.click('#language')
+ print('Sponsor dialog in both languages OK',width,height)
+p.click('#btnFind')
+p.fill('#searchInput','Sponsor Slot')
+p.locator('#searchResults .sb-row').first.click()
+check_sponsor(lambda:p.keyboard.press('Escape'))
 b.close()
 pw.stop()
 assert not errors
-print('Breadcrumbs, bulk learning, 87 icons, categories and sponsor assets OK')
+print('Breadcrumbs, bulk learning, 87 icons, categories, free email and close actions OK')

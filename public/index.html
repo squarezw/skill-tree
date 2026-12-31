@@ -15,14 +15,14 @@
   <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="stylesheet" href="./fonts/fonts.css">
-  <script defer src="./src/catalog.js"></script>
+  <script defer src="./src/catalog.js?v=2"></script>
   <script defer src="./src/snapshot.js"></script>
-  <link rel="stylesheet" href="./src/site.min.css?v=13" />
+  <link rel="stylesheet" href="./src/site.min.css?v=14" />
   <link rel="stylesheet" href="./src/responsive.css?v=3" />
   <link rel="stylesheet" href="./i18n/layout.css">
   <script defer src="./i18n/zh.js"></script>
-  <script defer src="./i18n/language.js"></script>
-  <script defer src="./src/site-v18.min.js?v=7"></script>
+  <script defer src="./i18n/language.js?v=2"></script>
+  <script defer src="./src/site-v18.min.js?v=8"></script>
 </head>
 <body>
   <canvas id="stage"></canvas>
@@ -95,10 +95,16 @@
     </div>
   </div>
 
-  <!-- Modal 2: Sponsor Placement (Clean Borderless 3-Tier Cards + Minimal Inspector) -->
   <div class="modal-backdrop" id="modalSponsor">
-    <div class="modal pricing-modal" id="sponsorModalBox">
-      <div class="modal-body" id="sponsorModalBody"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sponsorTitle" aria-describedby="sponsorModalBody">
+      <div class="modal-head">
+        <h2 id="sponsorTitle"></h2>
+        <button type="button" class="btn" data-close-modal id="sponsorClose"></button>
+      </div>
+      <div class="modal-body" id="sponsorModalBody">
+        <p id="sponsorMessage"></p>
+        <a href="mailto:support@navie.net">support@navie.net</a>
+      </div>
     </div>
   </div>
 
