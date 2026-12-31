@@ -55,9 +55,8 @@ const Locale = (() => {
     el('btnBack').firstChild.nodeValue=t('Back')+' ';
     el('btnFind').firstChild.nodeValue=t('Find')+' ';
     document.querySelectorAll('.stat-l').forEach((e,i)=>e.textContent=(zh?
-      ['学科','技能','资源','已学','节省学费估值']:['disciplines','skills','resources','learned','tuition saved'])[i]);
+      ['学科','技能','资源','已学']:['disciplines','skills','resources','learned'])[i]);
     el('stResources').parentElement.title=zh?(archived?'历史地图统计，点击查看本地 49,968 条资源的统计':'点击查看原始地图统计'):(archived?'Original map totals · Click for current totals':'Click for original map totals');
-    el('stSaved').title=archived?(zh?'原始截图估值':'Original screenshot estimate'):'';
     el('searchInput').placeholder=zh?'搜索 19,000+ 条资源、技能、学科或工具…':'Search 19,000+ materials, skills, disciplines, or tools...';
     el('toolsCatBar').setAttribute('aria-label',zh?'工具分类':'Tool Categories');
     document.querySelectorAll('[data-chip]').forEach(e=>e.textContent=zh?({vibecoding:'氛围编程',filmmaking:'影视制作'}[e.dataset.chip]||e.dataset.chip):e.dataset.chip);

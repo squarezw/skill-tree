@@ -20,7 +20,6 @@ link.className='stat-item';
 link.title=counter.parentElement.title;
 link.append(...counter.parentElement.childNodes);
 if (archived) {
-  document.getElementById('stSaved').title='Original screenshot estimate';
   // Order inferred from icon positions, clockwise within each ring.
   const middle = 'cloudflare v0 bolt lovable replit windsurf aistudio huggingface perplexity midjourney comfyui figma rive remotion kling suno udio zapier dify langchain ollama lmstudio blender fal replicate groq deepseek beehiiv shopify stripe notebooklm'.split(' ');
   const tools = catalog.orbitalTools;
